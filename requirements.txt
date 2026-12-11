@@ -1,8 +1,9 @@
-
 fastapi
 uvicorn
-streamlit
+streamlit>=1.49
+pandas
 pydantic
 python-dotenv
+requests
 pytest
 sqlalchemy
