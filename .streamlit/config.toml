@@ -1,0 +1,13 @@
+# Streamlit configuration for the AI Appointment Booking Agent frontend.
+# The app uses its own sidebar navigation, so the default page navigation is off.
+
+[client]
+showSidebarNavigation = false
+
+[theme]
+base = "light"
+primaryColor = "#800020"
+backgroundColor = "#F5EFE6"
+secondaryBackgroundColor = "#FFFDF9"
+textColor = "#292321"
+font = "sans-serif"
