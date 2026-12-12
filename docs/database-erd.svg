@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="950" viewBox="0 0 1480 950" font-family="Helvetica,Arial,sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1480" height="950" fill="#ffffff"/>
+<style>.n{font-size:14px;fill:#111827}.ty{font-size:12px;fill:#6b7280}.pk{font-size:12px;font-weight:700;fill:#b45309}.fk{font-size:12px;font-weight:700;fill:#1d4ed8}.uk{font-size:12px;font-weight:700;fill:#047857}.hd{font-size:15px;font-weight:700;fill:#fff}.lb{font-size:12px;fill:#111827}.lb2{font-size:11.5px;fill:#4b5563}.ti{font-size:20px;font-weight:700;fill:#111827}.su{font-size:12.5px;fill:#6b7280}.lg{font-size:12px;fill:#374151}</style>
+<text class="ti" x="40" y="34">AI Appointment Booking Agent: Database ER Diagram</text>
+<text class="su" x="40" y="53">SQLite schema (database/schema.sql), crow's foot notation</text>
+<rect x="40" y="70" width="300" height="136" rx="6" fill="#fff" stroke="#374151" stroke-width="1.6"/>
+<path d="M40 76 a6 6 0 0 1 6 -6 h288 a6 6 0 0 1 6 6 v26 h-300 z" fill="#374151"/>
+<text class="hd" x="52" y="91">Customers</text>
+<rect x="41" y="102" width="298" height="26" fill="#f3f4f6"/>
+<text class="n" x="52" y="120">customer_id</text>
+<text class="ty" x="268" y="120" text-anchor="end">INTEGER</text>
+<text class="pk" x="330" y="120" text-anchor="end">PK</text>
+<text class="n" x="52" y="146">name</text>
+<text class="ty" x="268" y="146" text-anchor="end">TEXT</text>
+<rect x="41" y="154" width="298" height="26" fill="#f3f4f6"/>
+<text class="n" x="52" y="172">phone</text>
+<text class="ty" x="268" y="172" text-anchor="end">TEXT</text>
+<text class="uk" x="330" y="172" text-anchor="end">UK</text>
+<text class="n" x="52" y="198">email</text>
+<text class="ty" x="268" y="198" text-anchor="end">TEXT</text>
+<text class="uk" x="330" y="198" text-anchor="end">UK</text>
+<rect x="580" y="70" width="350" height="136" rx="6" fill="#fff" stroke="#374151" stroke-width="1.6"/>
+<path d="M580 76 a6 6 0 0 1 6 -6 h338 a6 6 0 0 1 6 6 v26 h-350 z" fill="#374151"/>
+<text class="hd" x="592" y="91">Customer Preferences</text>
+<rect x="581" y="102" width="348" height="26" fill="#f3f4f6"/>
+<text class="n" x="592" y="120">preference_id</text>
+<text class="ty" x="858" y="120" text-anchor="end">INTEGER</text>
+<text class="pk" x="920" y="120" text-anchor="end">PK</text>
+<text class="n" x="592" y="146">customer_id</text>
+<text class="ty" x="858" y="146" text-anchor="end">INTEGER</text>
+<text class="uk" x="920" y="146" text-anchor="end">UK</text>
+<text class="fk" x="894" y="146" text-anchor="end">FK</text>
+<rect x="581" y="154" width="348" height="26" fill="#f3f4f6"/>
+<text class="n" x="592" y="172">preferred_staff</text>
+<text class="ty" x="858" y="172" text-anchor="end">INTEGER</text>
+<text class="fk" x="920" y="172" text-anchor="end">FK</text>
+<text class="n" x="592" y="198">preferred_time</text>
+<text class="ty" x="858" y="198" text-anchor="end">TEXT</text>
+<rect x="1160" y="70" width="280" height="110" rx="6" fill="#fff" stroke="#374151" stroke-width="1.6"/>
+<path d="M1160 76 a6 6 0 0 1 6 -6 h268 a6 6 0 0 1 6 6 v26 h-280 z" fill="#374151"/>
+<text class="hd" x="1172" y="91">Staff</text>
+<rect x="1161" y="102" width="278" height="26" fill="#f3f4f6"/>
+<text class="n" x="1172" y="120">staff_id</text>
+<text class="ty" x="1368" y="120" text-anchor="end">INTEGER</text>
+<text class="pk" x="1430" y="120" text-anchor="end">PK</text>
+<text class="n" x="1172" y="146">name</text>
+<text class="ty" x="1368" y="146" text-anchor="end">TEXT</text>
+<text class="uk" x="1430" y="146" text-anchor="end">UK</text>
+<rect x="1161" y="154" width="278" height="26" fill="#f3f4f6"/>
+<text class="n" x="1172" y="172">working_hours</text>
+<text class="ty" x="1368" y="172" text-anchor="end">TEXT</text>
+<rect x="510" y="340" width="440" height="292" rx="6" fill="#fff" stroke="#374151" stroke-width="1.6"/>
+<path d="M510 346 a6 6 0 0 1 6 -6 h428 a6 6 0 0 1 6 6 v26 h-440 z" fill="#374151"/>
+<text class="hd" x="522" y="361">Appointments</text>
+<rect x="511" y="372" width="438" height="26" fill="#f3f4f6"/>
+<text class="n" x="522" y="390">appointment_id</text>
+<text class="ty" x="878" y="390" text-anchor="end">INTEGER</text>
+<text class="pk" x="940" y="390" text-anchor="end">PK</text>
+<text class="n" x="522" y="416">customer_id</text>
+<text class="ty" x="878" y="416" text-anchor="end">INTEGER</text>
+<text class="fk" x="940" y="416" text-anchor="end">FK</text>
+<rect x="511" y="424" width="438" height="26" fill="#f3f4f6"/>
+<text class="n" x="522" y="442">service_id</text>
+<text class="ty" x="878" y="442" text-anchor="end">INTEGER</text>
+<text class="fk" x="940" y="442" text-anchor="end">FK</text>
+<text class="n" x="522" y="468">staff_id</text>
+<text class="ty" x="878" y="468" text-anchor="end">INTEGER</text>
+<text class="fk" x="940" y="468" text-anchor="end">FK</text>
+<rect x="511" y="476" width="438" height="26" fill="#f3f4f6"/>
+<text class="n" x="522" y="494">appointment_date</text>
+<text class="ty" x="878" y="494" text-anchor="end">TEXT</text>
+<text class="n" x="522" y="520">start_time</text>
+<text class="ty" x="878" y="520" text-anchor="end">TEXT</text>
+<rect x="511" y="528" width="438" height="26" fill="#f3f4f6"/>
+<text class="n" x="522" y="546">end_time</text>
+<text class="ty" x="878" y="546" text-anchor="end">TEXT</text>
+<text class="n" x="522" y="572">status</text>
+<text class="ty" x="878" y="572" text-anchor="end">TEXT</text>
+<rect x="511" y="580" width="438" height="26" fill="#f3f4f6"/>
+<text class="n" x="522" y="598">notes</text>
+<text class="ty" x="878" y="598" text-anchor="end">TEXT</text>
+<text class="n" x="522" y="624">created_at</text>
+<text class="ty" x="878" y="624" text-anchor="end">TEXT</text>
+<rect x="560" y="730" width="340" height="136" rx="6" fill="#fff" stroke="#374151" stroke-width="1.6"/>
+<path d="M560 736 a6 6 0 0 1 6 -6 h328 a6 6 0 0 1 6 6 v26 h-340 z" fill="#374151"/>
+<text class="hd" x="572" y="751">Services</text>
+<rect x="561" y="762" width="338" height="26" fill="#f3f4f6"/>
+<text class="n" x="572" y="780">service_id</text>
+<text class="ty" x="828" y="780" text-anchor="end">INTEGER</text>
+<text class="pk" x="890" y="780" text-anchor="end">PK</text>
+<text class="n" x="572" y="806">service_name</text>
+<text class="ty" x="828" y="806" text-anchor="end">TEXT</text>
+<text class="uk" x="890" y="806" text-anchor="end">UK</text>
+<rect x="561" y="814" width="338" height="26" fill="#f3f4f6"/>
+<text class="n" x="572" y="832">duration</text>
+<text class="ty" x="828" y="832" text-anchor="end">INTEGER</text>
+<text class="n" x="572" y="858">price</text>
+<text class="ty" x="828" y="858" text-anchor="end">REAL</text>
+<polyline points="340,141.0 580,141.0" fill="none" stroke="#374151" stroke-width="1.8"/>
+<line x1="350.0" y1="133.0" x2="350.0" y2="149.0" stroke="#111827" stroke-width="2"/><line x1="357.0" y1="133.0" x2="357.0" y2="149.0" stroke="#111827" stroke-width="2"/>
+<line x1="570.0" y1="149.0" x2="570.0" y2="133.0" stroke="#111827" stroke-width="2"/><circle cx="557.0" cy="141.0" r="5.5" fill="#fff" stroke="#111827" stroke-width="1.8"/>
+<text class="lb" x="460.0" y="93.0" text-anchor="middle" font-weight="700">has</text>
+<text class="lb2" x="460.0" y="107.0" text-anchor="middle">customer_id</text>
+<text class="lb2" x="460.0" y="121.0" text-anchor="middle">ON DELETE CASCADE</text>
+<polyline points="1160,167.0 930,167.0" fill="none" stroke="#374151" stroke-width="1.8"/>
+<line x1="1150.0" y1="175.0" x2="1150.0" y2="159.0" stroke="#111827" stroke-width="2"/><circle cx="1137.0" cy="167.0" r="5.5" fill="#fff" stroke="#111827" stroke-width="1.8"/>
+<line x1="946.0" y1="167.0" x2="930.0" y2="158.0" stroke="#111827" stroke-width="2"/><line x1="946.0" y1="167.0" x2="930.0" y2="167.0" stroke="#111827" stroke-width="2"/><line x1="946.0" y1="167.0" x2="930.0" y2="176.0" stroke="#111827" stroke-width="2"/><circle cx="954.0" cy="167.0" r="5.5" fill="#fff" stroke="#111827" stroke-width="1.8"/>
+<text class="lb" x="1045.0" y="119.0" text-anchor="middle" font-weight="700">preferred by</text>
+<text class="lb2" x="1045.0" y="133.0" text-anchor="middle">preferred_staff</text>
+<text class="lb2" x="1045.0" y="147.0" text-anchor="middle">ON DELETE SET NULL</text>
+<polyline points="190.0,206 190.0,411.0 510,411.0" fill="none" stroke="#374151" stroke-width="1.8"/>
+<line x1="198.0" y1="216.0" x2="182.0" y2="216.0" stroke="#111827" stroke-width="2"/><line x1="198.0" y1="223.0" x2="182.0" y2="223.0" stroke="#111827" stroke-width="2"/>
+<line x1="494.0" y1="411.0" x2="510.0" y2="420.0" stroke="#111827" stroke-width="2"/><line x1="494.0" y1="411.0" x2="510.0" y2="411.0" stroke="#111827" stroke-width="2"/><line x1="494.0" y1="411.0" x2="510.0" y2="402.0" stroke="#111827" stroke-width="2"/><circle cx="486.0" cy="411.0" r="5.5" fill="#fff" stroke="#111827" stroke-width="1.8"/>
+<text class="lb" x="204.0" y="300" text-anchor="start" font-weight="700">books</text>
+<text class="lb2" x="204.0" y="314" text-anchor="start">customer_id</text>
+<text class="lb2" x="204.0" y="328" text-anchor="start">ON DELETE RESTRICT</text>
+<polyline points="1300.0,180 1300.0,463.0 950,463.0" fill="none" stroke="#374151" stroke-width="1.8"/>
+<line x1="1308.0" y1="190.0" x2="1292.0" y2="190.0" stroke="#111827" stroke-width="2"/><line x1="1308.0" y1="197.0" x2="1292.0" y2="197.0" stroke="#111827" stroke-width="2"/>
+<line x1="966.0" y1="463.0" x2="950.0" y2="454.0" stroke="#111827" stroke-width="2"/><line x1="966.0" y1="463.0" x2="950.0" y2="463.0" stroke="#111827" stroke-width="2"/><line x1="966.0" y1="463.0" x2="950.0" y2="472.0" stroke="#111827" stroke-width="2"/><circle cx="974.0" cy="463.0" r="5.5" fill="#fff" stroke="#111827" stroke-width="1.8"/>
+<text class="lb" x="1286.0" y="300" text-anchor="end" font-weight="700">performs</text>
+<text class="lb2" x="1286.0" y="314" text-anchor="end">staff_id</text>
+<text class="lb2" x="1286.0" y="328" text-anchor="end">ON DELETE RESTRICT</text>
+<polyline points="730.0,730 730.0,632" fill="none" stroke="#374151" stroke-width="1.8"/>
+<line x1="722.0" y1="720.0" x2="738.0" y2="720.0" stroke="#111827" stroke-width="2"/><line x1="722.0" y1="713.0" x2="738.0" y2="713.0" stroke="#111827" stroke-width="2"/>
+<line x1="730.0" y1="648.0" x2="739.0" y2="632.0" stroke="#111827" stroke-width="2"/><line x1="730.0" y1="648.0" x2="730.0" y2="632.0" stroke="#111827" stroke-width="2"/><line x1="730.0" y1="648.0" x2="721.0" y2="632.0" stroke="#111827" stroke-width="2"/><circle cx="730.0" cy="656.0" r="5.5" fill="#fff" stroke="#111827" stroke-width="1.8"/>
+<text class="lb" x="746.0" y="675.0" text-anchor="start" font-weight="700">booked as</text>
+<text class="lb2" x="746.0" y="689.0" text-anchor="start">service_id</text>
+<text class="lb2" x="746.0" y="703.0" text-anchor="start">ON DELETE RESTRICT</text>
+<rect x="40" y="882" width="1400" height="46" rx="6" fill="#f9fafb" stroke="#e5e7eb"/>
+<text class="pk" x="56" y="902">PK</text><text class="lg" x="76" y="902">primary key</text>
+<text class="fk" x="180" y="902">FK</text><text class="lg" x="200" y="902">foreign key</text>
+<text class="uk" x="300" y="902">UK</text><text class="lg" x="322" y="902">unique</text>
+<line x1="420" y1="898" x2="470" y2="898" stroke="#374151" stroke-width="1.8"/><line x1="430.0" y1="890.0" x2="430.0" y2="906.0" stroke="#111827" stroke-width="2"/><line x1="437.0" y1="890.0" x2="437.0" y2="906.0" stroke="#111827" stroke-width="2"/>
+<text class="lg" x="482" y="902">exactly one</text>
+<line x1="605" y1="898" x2="655" y2="898" stroke="#374151" stroke-width="1.8"/><line x1="615.0" y1="890.0" x2="615.0" y2="906.0" stroke="#111827" stroke-width="2"/><circle cx="628.0" cy="898.0" r="5.5" fill="#fff" stroke="#111827" stroke-width="1.8"/>
+<text class="lg" x="667" y="902">zero or one</text>
+<line x1="790" y1="898" x2="840" y2="898" stroke="#374151" stroke-width="1.8"/><line x1="806.0" y1="898.0" x2="790.0" y2="889.0" stroke="#111827" stroke-width="2"/><line x1="806.0" y1="898.0" x2="790.0" y2="898.0" stroke="#111827" stroke-width="2"/><line x1="806.0" y1="898.0" x2="790.0" y2="907.0" stroke="#111827" stroke-width="2"/><circle cx="814.0" cy="898.0" r="5.5" fill="#fff" stroke="#111827" stroke-width="1.8"/>
+<text class="lg" x="852" y="902">zero or many</text>
+<text class="lg" x="56" y="920">RESTRICT: a row that is referenced by appointments cannot be deleted · CASCADE: deleting the customer deletes the preferences · SET NULL: deleting the staff member clears preferred_staff</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4NzZiNGVhMC1iYzIxLTRjYmMtODU1Zi03NmYwNjA4ZDEyMTIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaN9xfNrRH1PfNztK385kjOQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0OWYyOGFkMS1kZTgzLTRkNGEtODNlZC0wNjM3NzQwYzBhZDZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNopQBstC0haYpx7zYJCfD95AAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggBftmWSXcKaCJBq31KpfGrt62Sz3zAhTPpv21X1ZR3wukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaBmKORj4WrTDNzs7PoWjNJwAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIJAcRd3weFR/ngG4vFg3ezbNa9aZAcgwFk9X4R86Dq1DZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTChZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjg3NmI0ZWEwLWJjMjEtNGNiYy04NTVmLTc2ZjA2MDhkMTIxMi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjdmNGM2NmM0LWM4MTAtNDBkNC1iMTcxLWMwYmFjNDUwNjlhM3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAF+2ZZJdwpoIkGrfUql8au3rZLPfMCFM+m/bVfVlHfC6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggwkyBgmCrtf0UwERnviLpAp9STenyykmdKYGNfbMLxN6iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggN/8GqMP+Z0NmEKU12jjFjzFJYl/ggZbWshKpnKNNpYF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQNu/ZXx0vkZkMt064WVWLHsDkJv2bpO+YUGnX0Ebz4+e99qSfD1Xw3rNCAXUp1EyjLZK6jRz9zoOCY1gv83rP9U=</c2pa:manifest></metadata></svg>
