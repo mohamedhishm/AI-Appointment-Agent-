@@ -1,0 +1,41 @@
+erDiagram
+    Customers ||--o| Customer_Preferences : "has (CASCADE)"
+    Staff |o--o{ Customer_Preferences : "preferred_staff (SET NULL)"
+    Customers ||--o{ Appointments : "books (RESTRICT)"
+    Services ||--o{ Appointments : "booked as (RESTRICT)"
+    Staff ||--o{ Appointments : "performs (RESTRICT)"
+    Customers {
+        INTEGER customer_id PK
+        TEXT name
+        TEXT phone UK
+        TEXT email UK
+    }
+    Customer_Preferences {
+        INTEGER preference_id PK
+        INTEGER customer_id FK,UK
+        INTEGER preferred_staff FK
+        TEXT preferred_time
+    }
+    Staff {
+        INTEGER staff_id PK
+        TEXT name UK
+        TEXT working_hours
+    }
+    Appointments {
+        INTEGER appointment_id PK
+        INTEGER customer_id FK
+        INTEGER service_id FK
+        INTEGER staff_id FK
+        TEXT appointment_date
+        TEXT start_time
+        TEXT end_time
+        TEXT status
+        TEXT notes
+        TEXT created_at
+    }
+    Services {
+        INTEGER service_id PK
+        TEXT service_name UK
+        INTEGER duration
+        REAL price
+    }
