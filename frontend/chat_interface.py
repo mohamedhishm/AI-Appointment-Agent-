@@ -43,7 +43,12 @@ def _send_message(text: str) -> None:
     ]
     with st.spinner("Checking the booking system…"):
         try:
-            response = api_client.send_chat_message(text, history)
+            response = api_client.send_chat_message(
+                text,
+                history,
+                conversation_id=ss.get_chat_conversation_id(),
+                profile=ss.get_profile(),
+            )
             reply = response.get("reply") or "I did not get a result. Please try again."
         except Exception as exc:  # no raw exception text reaches the customer
             reply = friendly_error(exc)

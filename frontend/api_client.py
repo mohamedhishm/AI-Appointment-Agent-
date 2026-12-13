@@ -7,10 +7,8 @@ Two operating modes are supported:
 * API Mode (``MOCK_MODE=false``) sends HTTP requests to ``API_BASE_URL``.
 
 The UI only calls the functions in this module. No component sends HTTP
-requests directly, so the mode can change without a UI change.
-
-Expected backend contracts (to confirm with Karim, the backend developer) are
-documented in the README. The paths below are proposals, not final endpoints.
+requests directly, so the mode can change without a UI change. API paths are
+implemented by the FastAPI backend and documented in the README.
 """
 
 from __future__ import annotations
@@ -19,6 +17,7 @@ import os
 import re
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from uuid import uuid4
 
 import requests
 from dotenv import load_dotenv
@@ -483,7 +482,13 @@ def get_dashboard_statistics() -> dict:
     return data
 
 
-def send_chat_message(message: str, history: list[dict] | None = None) -> dict:
+def send_chat_message(
+    message: str,
+    history: list[dict] | None = None,
+    *,
+    conversation_id: str | None = None,
+    profile: dict | None = None,
+) -> dict:
     """Send a customer message to the assistant.
 
     Returns a dict with ``reply`` (markdown text) and ``intent`` (a short label).
@@ -495,7 +500,18 @@ def send_chat_message(message: str, history: list[dict] | None = None) -> dict:
     if is_mock_mode():
         return _mock_agent_reply(text, history)
 
-    data = _request("POST", ENDPOINTS["chat"], json={"message": text, "history": history or []})
+    if conversation_id is None:
+        conversation_id = uuid4().hex
+    data = _request(
+        "POST",
+        ENDPOINTS["chat"],
+        json={
+            "conversation_id": conversation_id,
+            "message": text,
+            "history": history or [],
+            "profile": profile or {},
+        },
+    )
     if not isinstance(data, dict) or not str(data.get("reply", "")).strip():
         raise ApiError("The booking service returned an unexpected answer.")
     return {"reply": str(data["reply"]), "intent": str(data.get("intent", "unknown"))}

@@ -93,9 +93,13 @@ def _sidebar() -> str:
             reset_demo_data()
             st.rerun()
 
+        storage_note = (
+            "Mock appointments are kept in this browser session."
+            if cfg["mock_mode"]
+            else "Appointments and chat bookings are stored by the backend."
+        )
         st.markdown(
-            '<p class="sidebar-note" style="margin-top:.9rem;">Appointment data is kept in '
-            "this browser session. Refresh the page to start a new session.</p>",
+            f'<p class="sidebar-note" style="margin-top:.9rem;">{storage_note}</p>',
             unsafe_allow_html=True,
         )
     return section

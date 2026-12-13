@@ -140,6 +140,7 @@ class BookingBackend(Protocol):
 
 SERVICES_CATALOG = {
     "haircut": {"name": "haircut", "duration_minutes": 30, "price": 150, "currency": "EGP"},
+    "hair_styling": {"name": "hair_styling", "duration_minutes": 60, "price": 40, "currency": "EGP"},
     "beard_trim": {"name": "beard_trim", "duration_minutes": 20, "price": 80, "currency": "EGP"},
     "massage": {"name": "massage", "duration_minutes": 60, "price": 400, "currency": "EGP"},
     "facial": {"name": "facial", "duration_minutes": 45, "price": 300, "currency": "EGP"},

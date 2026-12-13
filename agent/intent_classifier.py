@@ -52,6 +52,7 @@ class IntentExtractor(Protocol):
 
 DEFAULT_SERVICE_ALIASES: dict[str, list[str]] = {
     "haircut": ["haircut", "hair cut", "hair-cut", "cut my hair", "hair trim", "قص شعر", "قصة شعر", "قصه شعر", "حلاقة", "حلاقه"],
+    "hair_styling": ["hair styling", "styling", "blow dry", "blow-dry"],
     "beard_trim": ["beard trim", "beard", "shave", "shaving", "دقن", "ذقن"],
     "massage": ["massage", "مساج"],
     "facial": ["facial", "face treatment", "فيشل", "تنظيف بشرة", "تنضيف بشرة"],
@@ -204,7 +205,7 @@ _SERVICES = re.compile(
     r"|\bprice list\b|\bhow much\b|\bprices?\b|\bcost\b|\bwhat do you (offer|do|provide)\b|\bmenu\b|\bservices\b"
     r"|الخدمات|خدمات|سعر|اسعار|أسعار|بكام")
 _AVAILABILITY = re.compile(
-    r"\bavailab\w*|\bfree (slot|time|spot)s?\b|\bopen (slot|spot)s?\b|\bany (slot|opening|time)s?\b|\bis there\b"
+    r"\bavailab\w*|\bfree (slot|time|spot)s?\b|\bopen (slot|spot|time)s?\b|\bany (slot|opening|time)s?\b|\bis there\b"
     r"|\bdo you have\b.*\b(slot|time|opening|free)\b|\bwhen can i\b|متاح|متاحة|فاضي|فاضى")
 _BOOK = re.compile(
     r"\b(book|reserve|schedule|appointment)\b|\bmake an? appointment\b|احجز|أحجز|حجز|عايز موعد|عاوز موعد|اريد موعد|أريد موعد|موعد")

@@ -7,6 +7,7 @@ data during a session.
 from __future__ import annotations
 
 from datetime import datetime
+from uuid import uuid4
 
 import streamlit as st
 
@@ -36,6 +37,9 @@ def init_session_state() -> None:
             {"role": "assistant", "content": WELCOME_MESSAGE, "timestamp": _stamp()}
         ]
 
+    if "chat_conversation_id" not in st.session_state:
+        st.session_state["chat_conversation_id"] = uuid4().hex
+
     if "profile" not in st.session_state:
         st.session_state["profile"] = dict(DEFAULT_CUSTOMER)
 
@@ -59,6 +63,13 @@ def clear_chat() -> None:
     st.session_state["chat_messages"] = [
         {"role": "assistant", "content": WELCOME_MESSAGE, "timestamp": _stamp()}
     ]
+    st.session_state["chat_conversation_id"] = uuid4().hex
+
+
+def get_chat_conversation_id() -> str:
+    if "chat_conversation_id" not in st.session_state:
+        st.session_state["chat_conversation_id"] = uuid4().hex
+    return st.session_state["chat_conversation_id"]
 
 
 def get_profile() -> dict:
